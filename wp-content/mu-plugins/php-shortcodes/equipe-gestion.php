@@ -1,5 +1,27 @@
 <?php
 
+/**
+ * Pictos SVG « trait » autonomes (style Lucide/Feather, hérite de currentColor).
+ * Indépendant du thème actif : ne dépend pas de cw_icon().
+ */
+if (!function_exists('coworking_svg_icon')) {
+    function coworking_svg_icon($name, $size = 18, $class = '')
+    {
+        static $paths = [
+            'cart'   => '<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>',
+            'trash'  => '<path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>',
+            'logout' => '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
+            'check'  => '<path d="M20 6 9 17l-5-5"/>',
+            'close'  => '<path d="M18 6 6 18M6 6l12 12"/>',
+        ];
+        if (!isset($paths[$name])) {
+            return '';
+        }
+        $size = (int) $size;
+        return '<svg class="cw-ico' . ($class ? ' ' . esc_attr($class) : '') . '" width="' . $size . '" height="' . $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $paths[$name] . '</svg>';
+    }
+}
+
 
 $status = $_GET['status'] ?? '';
 $equipeInviter = $_GET['equipe-inviter'] ?? '';
@@ -78,23 +100,23 @@ if ($equipe) {
                         </td>
                         <td valign="middle"><span><?= equipe_role($membre['equipe-role']); ?></span></td>
                         <td valign="middle"><span><?= $balance['balance']; ?></span></td>
-                        <td valign="middle"><span title="Echéance: <?= $balance['lastAboEnd']; ?>"><?= isAboEnCours($balance['lastAboEnd']) ? '✅' : '❌'; ?></span></td>
+                        <td valign="middle"><?php $aboOk = isAboEnCours($balance['lastAboEnd']); ?><span class="cw-eq-status <?= $aboOk ? 'is-ok' : 'is-ko'; ?>" title="Echéance: <?= $balance['lastAboEnd']; ?>"><?= coworking_svg_icon($aboOk ? 'check' : 'close', 18); ?><span class="screen-reader-text"><?= $aboOk ? 'Abonnement en cours' : 'Pas d\'abonnement en cours'; ?></span></span></td>
                         <td valign="middle"><span><?= $balance['lastMembership']; ?></span></td>
                         <?php if ($admin && $membre['equipe-role'] != 'waiting') { ?>
                             <th>
                                 <?php if ($membre['ID'] != $uid) { ?>
-                                    <a title="Passer une commande avec ce compte adhérent..." onclick="return confirm('Vous allez accéder à la boutique en étant connecté en tant que <?= addslashes($membre['display_name']); ?>.')" href="?se-connecter-en-tant-que=<?= $membre['ID']; ?>">🛒</a>
+                                    <a class="cw-eq-action" aria-label="Passer une commande avec ce compte adhérent" title="Passer une commande avec ce compte adhérent..." onclick="return confirm('Vous allez accéder à la boutique en étant connecté en tant que <?= addslashes($membre['display_name']); ?>.')" href="?se-connecter-en-tant-que=<?= $membre['ID']; ?>"><?= coworking_svg_icon('cart', 20); ?></a>
                                 <?php } ?>
                             </th>
                             <th>
                                 <?php if ($membre['ID'] != $uid) { ?>
-                                    <a title="Retirer de cette équipe..." onclick="return confirm('Voulez-vous retirer ce membre de votre équipe ?')" href="?equipe-retirer=<?= $membre['ID']; ?>">🗑️</a>
+                                    <a class="cw-eq-action cw-eq-action--danger" aria-label="Retirer de cette équipe" title="Retirer de cette équipe..." onclick="return confirm('Voulez-vous retirer ce membre de votre équipe ?')" href="?equipe-retirer=<?= $membre['ID']; ?>"><?= coworking_svg_icon('trash', 20); ?></a>
                                 <?php } ?>
                             </th>
                         <?php } else { ?>
                             <th>
                                 <?php if ($membre['ID'] == $uid) { ?>
-                                    <a title="Quitter cette équipe..." onclick="return confirm('Voulez-vous quitter cette équipe ?')" href="?equipe-quitter=<?= $membre['ID']; ?>">🚪</a>
+                                    <a class="cw-eq-action cw-eq-action--danger" aria-label="Quitter cette équipe" title="Quitter cette équipe..." onclick="return confirm('Voulez-vous quitter cette équipe ?')" href="?equipe-quitter=<?= $membre['ID']; ?>"><?= coworking_svg_icon('logout', 20); ?></a>
                                 <?php } ?>
                             </th>
                         <?php } ?>
@@ -102,11 +124,13 @@ if ($equipe) {
                 <?php } ?>
             </tbody>
         </table>
-        <div>
-            <b>Légende</b><br>
-            🛒&nbsp; <span>Se connecter avec ce compte et passer une commande...</span><br>
-            🚪&nbsp; <span>Quitter une équipe</span><br>
-            🗑️&nbsp; <span>Retirer un membre de l'équipe</span><br>
+        <div class="cw-eq-legend">
+            <b>Légende</b>
+            <ul>
+                <li><?= coworking_svg_icon('cart', 18); ?> <span>Se connecter avec ce compte et passer une commande...</span></li>
+                <li><?= coworking_svg_icon('logout', 18); ?> <span>Quitter une équipe</span></li>
+                <li><?= coworking_svg_icon('trash', 18); ?> <span>Retirer un membre de l'équipe</span></li>
+            </ul>
         </div>
     </div>
 

@@ -1,0 +1,83 @@
+/* Pages vitrine (phase 2B) : gabarit « landing », hero, sections pleine largeur.
+   Pages : nous-rejoindre, partenaire, contact (sélection par slug dans inc/content-pages.php). */
+
+/* ---- Gabarit : le contenu occupe toute la largeur, chaque [cw_section] est une bande ---- */
+.cw-entry--landing { font-size: 1.04rem; }
+.cw-entry--landing .entry-content > * { max-width: none; }
+.cw-layout-landing .cw-sec { margin-block: 0; border-radius: 0; box-shadow: none; }
+.cw-layout-landing .cw-sec .cw-sec__inner { max-width: calc(var(--container) + 2 * var(--gutter)); margin-inline: auto; padding: var(--section-y) var(--gutter); }
+.cw-layout-landing .cw-sec__head { max-width: 760px; margin-bottom: 2rem; }
+.cw-layout-landing .cw-sec__title { font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+.cw-layout-landing .cw-sec--center .cw-sec__head { margin-inline: auto; }
+.cw-layout-landing .cw-sec--yellow, .cw-layout-landing .cw-sec--ink { margin-block: 0; }
+.cw-layout-landing .cw-sec__body > :where(p, ul, ol) { max-width: 62ch; }
+.cw-layout-landing .cw-sec__body > .cw-lead { max-width: 62ch; }
+.cw-layout-landing .cw-cards, .cw-layout-landing .cw-photos { margin-block: 0; }
+.cw-layout-landing .cw-sec__body > * + * { margin-top: 1.6rem; }
+.cw-layout-landing .cw-sec__body > .cw-callout { max-width: var(--narrow); }
+.cw-layout-landing .cw-sec--center .cw-sec__body > .cw-callout, .cw-layout-landing .cw-sec--center .cw-sec__body > .cw-actions { margin-inline: auto; }
+.cw-layout-landing .cw-sec--ink .cw-btn--ghost { color: #fff; box-shadow: inset 0 0 0 1.5px #ffffff66; }
+.cw-layout-landing .cw-sec--ink .cw-btn--ghost:hover { box-shadow: inset 0 0 0 1.5px var(--y); }
+.entry-content .cw-sec--ink .cw-btn--ghost { color: #fff; }
+
+/* ---- Hero ---- */
+.cw-lhero {
+    position: relative; color: #fff;
+    padding-block: clamp(3.5rem, 9vw, 7rem);
+    background: linear-gradient(180deg, #1a1e26bb 0%, #1a1e26e6 100%), var(--hero-img) center/cover no-repeat var(--ink);
+}
+.cw-lhero--sm { padding-block: clamp(2.8rem, 7vw, 5rem); }
+.cw-lhero__inner > * { max-width: 62ch; }
+.cw-lhero__title { font-size: clamp(2.2rem, 6vw, 4rem); font-weight: 800; line-height: 1.08; letter-spacing: -.02em; color: #fff; margin: 0 0 .4em; max-width: 20ch; overflow-wrap: break-word; }
+.cw-lhero--sm .cw-lhero__title { font-size: clamp(2rem, 5vw, 3.3rem); max-width: 24ch; }
+.cw-lhero__sub { font-size: clamp(1.15rem, 2.6vw, 1.7rem); font-weight: 600; line-height: 1.3; color: var(--y); margin: 0 0 1.1rem; max-width: 34ch; }
+.cw-lhero__text { font-size: clamp(1rem, 1.5vw, 1.12rem); line-height: 1.7; color: #ffffffe6; }
+.cw-lhero__text > :first-child { margin-top: 0; }
+.cw-lhero__text > :last-child { margin-bottom: 0; }
+.cw-lhero__text p { color: inherit; font-size: inherit; }
+.entry-content .cw-lhero a:not(.cw-btn) { color: #fff; text-decoration-color: var(--y); }
+.entry-content .cw-lhero a:not(.cw-btn):hover { background: #ffffff26; }
+.cw-lhero .cw-actions { margin-top: 2rem; }
+.entry-content .cw-lhero .cw-btn--ghost { background: #ffffff1a; color: #fff; box-shadow: inset 0 0 0 1.5px #ffffff59; backdrop-filter: blur(6px); }
+.entry-content .cw-lhero .cw-btn--ghost:hover { background: #ffffff2e; box-shadow: inset 0 0 0 1.5px var(--y); }
+
+/* ---- Étapes : trois colonnes sur grand écran ---- */
+@media (min-width: 861px) {
+    .cw-layout-landing .cw-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-block: 2rem 0; }
+    .cw-layout-landing .cw-step { margin: 0; padding: 4.4rem 1.5rem 1.5rem; box-shadow: var(--shadow-sm); }
+    .cw-layout-landing .cw-step::before { left: 1.5rem; top: 1.3rem; width: 2.6rem; height: 2.6rem; }
+    .cw-layout-landing .cw-step::after { display: none; }
+}
+.cw-layout-landing .cw-step__title { font-size: 1.1rem; }
+
+/* ---- nous-rejoindre ---- */
+#regles .cw-kcard__body { padding: 1.6rem; }
+#nous-rejoindre .cw-actions { margin-top: 2rem; }
+#nous-rejoindre .cw-actions.cw-center { justify-content: center; }
+#nous-rejoindre .cw-callout { margin-inline: auto; margin-top: 1.6rem; }
+.cw-lhero__text .cw-visites { background: #ffffff1a; border-color: #ffffff40; color: #fff; }
+.cw-lhero__text .cw-visites .cw-icon { color: var(--y); }
+
+/* ---- partenaire ---- */
+#partenaire-offres .cw-figure { margin: 0 auto 2.2rem; padding: 1.2rem 2rem; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); width: fit-content; box-shadow: var(--shadow-sm); }
+#partenaire-offres .cw-figure img { border-radius: 0; }
+#partenaire-offres .cw-kcard__media { aspect-ratio: 16 / 10; }
+#partenaire-offres .cw-kcard__title { font-size: 1.1rem; }
+
+/* ---- contact ---- */
+#contact-infos .cw-kcard__body { padding: 1.6rem; }
+#venir .cw-sec__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+#venir .cw-sec__body > * { margin-top: 0; max-width: none; }
+#venir address, #venir .cw-adresse { font-style: normal; font-size: 1.12rem; line-height: 1.7; }
+#venir .cw-figure { margin: 0; }
+#venir .cw-figure img { border-radius: var(--r-lg); box-shadow: var(--shadow); width: 100%; height: auto; }
+@media (max-width: 760px) { #venir .cw-sec__body { grid-template-columns: 1fr; } }
+
+/* ---- Corrections de largeur / rythme ---- */
+.cw-layout-landing .cw-sec__body > :where(.cw-steps, .cw-cards, .cw-photos, .cw-actions) { max-width: none; }
+.cw-layout-landing .cw-sec--plain:has(> .cw-sec__inner > .cw-sec__body > .cw-photos:only-child) .cw-sec__inner { padding-block: clamp(2rem, 5vw, 3.5rem) 0; }
+.cw-layout-landing .cw-sec--ink .cw-sec__body > p { margin-inline: auto; font-size: 1.15rem; }
+#photos .cw-sec__inner { padding-block: clamp(2rem, 5vw, 3.5rem) 0 !important; }
+#reglement .cw-sec__body { text-align: center; }
+#reglement .cw-sec__body > p { max-width: 60ch; margin-inline: auto; text-align: center; color: #ffffffe6; }
+#reglement .cw-actions { justify-content: center; }

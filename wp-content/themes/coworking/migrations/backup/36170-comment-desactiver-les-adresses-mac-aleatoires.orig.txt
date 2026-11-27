@@ -1,0 +1,61 @@
+<h2>💻 Sur un PC (Windows 10)</h2>
+<ol>
+ 	<li class="titre-24">Allez dans les paramètres de l’ordinateur, puis cliquez sur « Réseau et internet »
+<img class="bordure alignnone wp-image-36172 size-medium" src="https://dev.coworking-metz.fr/wp-content/uploads/2024/11/image33-1600x506-1-750x237.png" alt="" width="750" height="237" /></li>
+ 	<li class="titre-24">Rendez-vous dans « WiFi »</li>
+ 	<li class="titre-24">Sous la section « Adresses matérielles aléatoires », désactivez la case « Utiliser des adresses matérielles aléatoires »
+<img class="bordure alignnone size-medium wp-image-36173" src="https://dev.coworking-metz.fr/wp-content/uploads/2024/11/image34-1600x1007-1-750x472.png" alt="" width="750" height="472" /></li>
+</ol>
+<div>
+<h2><span class="titre-34 texte-bleu">📱 Sur un appareil Android</span></h2>
+<ol>
+ 	<li style="list-style-type: none;">
+<ol>
+ 	<li class="titre-24">Rendez-vous dans les réglages, puis dans WiFi</li>
+ 	<li>En cliquant sur le réseau WiFi utilisé, vous trouverez la section « Confidentialité »
+<img class="bordure alignnone size-medium wp-image-36174" src="https://dev.coworking-metz.fr/wp-content/uploads/2024/11/image35-800x681-1-750x638.png" alt="" width="750" height="638" /></li>
+</ol>
+</li>
+</ol>
+</div>
+<ul>
+ 	<li>Appuyez sur cette section et sélectionnez « Utiliser l’appareil MAC »
+<img class="bordure alignnone size-medium wp-image-36175" src="https://dev.coworking-metz.fr/wp-content/uploads/2024/11/image36_1-800x683-1-750x640.png" alt="" width="750" height="640" /></li>
+ 	<li>Éteignez votre téléphone, puis rallumez le</li>
+ 	<li>Assurez-vous que cette section soit toujours cochée, puis reconnectez-vous au réseau WiFi voulu
+<div></div></li>
+</ul>
+<h2>💻 Sur un PC (Windows 11)</h2>
+<ol>
+ 	<li class="titre-24">Rendez-vous dans les Paramètres, puis cliquez sur « Réseau et Internet »
+<img class="bordure alignnone size-medium wp-image-36176" src="https://dev.coworking-metz.fr/wp-content/uploads/2024/11/image37-960x943-1-750x737.png" alt="" width="750" height="737" /></li>
+ 	<li>Cliquez ensuite sur « WiFi », puis sur « Propriétés » du réseau sur lequel vous êtes connecté
+<img class="bordure alignnone size-medium wp-image-36177" src="https://dev.coworking-metz.fr/wp-content/uploads/2024/11/image38-1600x788-1-750x369.png" alt="" width="750" height="369" /></li>
+ 	<li>Vous trouverez alors la section « Adresse matérielles aléatoires », où vous pourrez sélectionner l’option « Désactivé »
+<img class="bordure alignnone size-medium wp-image-36178" src="https://dev.coworking-metz.fr/wp-content/uploads/2024/11/image39-1600x321-1-750x150.png" alt="" width="750" height="150" /></li>
+ 	<li>Déconnectez-vous du réseau, éteignez votre appareil puis rallumez le</li>
+ 	<li>Reconnectez-vous ensuite et vérifiez que cette option est toujours bien désactivée</li>
+</ol>
+<h2>🍎 Sur un Mac</h2>
+<ol>
+ 	<li class="titre-24">Choisissez Menu Apple &gt; Réglages du système.</li>
+ 	<li>Sélectionnez Wi-Fi dans la barre latérale.</li>
+ 	<li>Cliquez sur le bouton Détails ou Plus d'infos à côté du nom du réseau.</li>
+ 	<li>Dans le menu à côté de Adresse Wi-Fi privée, choisissez Désactivé.
+<img src="https://dev.coworking-metz.fr/wp-content/uploads/2025/01/macos-mac-random-666x750.png" alt="" width="666" height="750" class="bordure  alignnone size-medium wp-image-36428" /></li>
+</ol>
+<h2>📱 Sur un iPhone ou iPad</h2>
+<ol>
+ 	<li>Rendez-vous dans les réglages, puis dans « WiFi »</li>
+ 	<li>Appuyez ensuite sur le « i » bleu à côté du réseau Wi-Fi sur lequel vous êtes connecté
+<img class="bordure alignnone size-medium wp-image-36171" src="https://dev.coworking-metz.fr/wp-content/uploads/2024/11/image31-1280x662-1-750x388.png" alt="" width="750" height="388" /></li>
+ 	<li>Sous la section « Mode faibles données », vous trouverez une section « Adresse privée »
+<img class="bordure alignnone size-medium wp-image-36179" src="https://dev.coworking-metz.fr/wp-content/uploads/2024/11/image40-1280x615-1-750x360.png" alt="" width="750" height="360" /></li>
+ 	<li>Désactivez cette option</li>
+ 	<li>Éteignez votre téléphone, puis rallumez le</li>
+ 	<li>Vérifiez bien que cette case est toujours décochée</li>
+ 	<li>Reconnectez-vous sur le réseau voulu</li>
+</ol>
+&nbsp;
+
+&nbsp;

@@ -1,0 +1,13 @@
+/*
+Theme Name: Coworking
+Theme URI: https://www.coworking-metz.fr/
+Author: Coworking Metz
+Description: Thème visuel du Coworking Metz (Le Poulailler). Clair et chaleureux, sans builder, sans outil de build : PHP, CSS et JS natifs. La logique métier vit dans le mu-plugin (mu-plugins/includes/theme-metier.inc.php).
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 7.4
+License: Proprietary
+Text Domain: coworking
+*/
+
+/* Les styles du thème sont dans assets/css/ (chargés par functions.php). */

@@ -1,0 +1,31 @@
+<br><p align=center><a class="btn btn-default text-uppercase" href="https://app.coworking-metz.fr/" style="padding:.5rem">Télécharger l'application</a></p>
+<p style="text-align: center;"><img class="alignnone size-medium wp-image-35759" src="https://dev.coworking-metz.fr/wp-content/uploads/2024/06/app2-733x750.png" alt="" width="733" height="750" /></p>
+<p style="text-align: left;">Le coworking met à votre disposition une application destinée à vous aider lors de vos journées coworkées. Cette application est disponible sur iOs et Android, ainsi que dans votre navigateur web.</p>
+Cette application est réservée aux coworkers. Vous devrez vous y identifier avec votre identifiant et mot de passe (ceux que vous avez utilisé pour acheter votre abonnement ou vos tickets. (<a href="/mon-compte/mot-de-passe-perdu/">Vous pouvez suivre ce lien si vous avez oublié vos accès</a>)
+
+<img class="size-medium wp-image-35760 aligncenter" src="https://dev.coworking-metz.fr/wp-content/uploads/2024/06/app1-747x750.png" alt="" width="747" height="750" />
+<h2>Fonctionnalités</h2>
+Le compagnon vous permet :
+<ul>
+ 	<li>D'ouvrir le portail piéton de Bliiida</li>
+ 	<li>D'ouvrir le parking Bliiida (pour les ayants droits)</li>
+ 	<li>De suivre la fréquentation du coworking en direct</li>
+ 	<li>De visualiser le menu de l'Amour Food</li>
+ 	<li>De suivre le calendrier des évènements</li>
+ 	<li>D'avoir accès au groupe de discussion sur Signal</li>
+ 	<li>De suite vos consommations de tickets et abonnements</li>
+ 	<li>De gérer votre compte adhérent et vos options, polaroïd, etc.</li>
+</ul>
+&nbsp;
+<p style="text-align: center;">L'application est disponible à cette adresse :</p>
+
+<div class="box">
+<div class="liens-app">
+<a name="telecharger"></a>
+<a href="https://play.google.com/store/apps/details?id=fr.coworking_metz.mobile&amp;hl=fr&amp;pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1" target="_blank" rel="noopener"><img class="aligncenter" style="width: 300px; aspect-ratio: 27/9; object-fit: cover;" src="https://play.google.com/intl/en_us/badges/static/images/badges/fr_badge_web_generic.png" alt="Disponible sur Google Play" /></a><a href="https://apple.co/3KPm25g" target="_blank" rel="noopener"><img class="aligncenter" style="width: 300px; aspect-ratio: 30/9; object-fit: contain;" src="https://developer.apple.com/app-store/marketing/guidelines/images/badge-example-preferred_2x.png" /></a>
+
+</div>
+</div>
+<p style="text-align: center;"><big><strong><a href="https://app.coworking-metz.fr"><u>app.coworking-metz.fr</u></a></strong></big>
+<img class="aligncenter wp-image-28546 size-thumbnail" src="https://dev.coworking-metz.fr/wp-content/uploads/2023/09/qr-app-compagnon-500x500.png" alt="" width="300" height="300" /></p>
+

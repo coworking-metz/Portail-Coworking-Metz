@@ -1,0 +1,52 @@
+/* Base : reset léger, typographie, formulaires, accessibilité */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+body.cw-menu-open { overflow: hidden; }
+img, svg, video, iframe { max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, h4, h5, h6 { margin: 0 0 .6em; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; color: var(--ink); }
+p { margin: 0 0 1.1em; }
+a { color: inherit; text-decoration-color: var(--y); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+ul, ol { padding-left: 1.3em; }
+:focus-visible { outline: 3px solid var(--y); outline-offset: 2px; border-radius: 4px; }
+::selection { background: var(--y); color: var(--ink); }
+
+.screen-reader-text {
+    border: 0; clip: rect(1px, 1px, 1px, 1px); clip-path: inset(50%); height: 1px; margin: -1px;
+    overflow: hidden; padding: 0; position: absolute !important; width: 1px; word-wrap: normal !important;
+}
+.screen-reader-text:focus { clip: auto; clip-path: none; height: auto; width: auto; margin: 0; padding: .6rem 1rem; background: #fff; z-index: 100000; }
+.cw-skip {
+    position: fixed; left: 1rem; top: -4rem; z-index: 100001; background: var(--ink); color: #fff;
+    padding: .7rem 1.1rem; border-radius: var(--r-sm); font-weight: 600; text-decoration: none; transition: top .15s;
+}
+.cw-skip:focus { top: 1rem; }
+
+/* Formulaires (champs arrondis 12px, bordure 1.5px, focus jaune) */
+label { display: block; font-weight: 600; font-size: .85rem; margin: 1.1rem 0 .4rem; }
+input[type=text], input[type=email], input[type=password], input[type=search], input[type=tel], input[type=url],
+input[type=number], input[type=date], select, textarea {
+    width: 100%; font: inherit; font-size: 1rem; padding: .85rem 1rem; border: 1.5px solid var(--line);
+    border-radius: var(--r-sm); background: #fff; color: var(--ink); transition: .15s;
+}
+textarea { min-height: 9rem; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--y); box-shadow: 0 0 0 4px #eab23433; }
+input[type=checkbox], input[type=radio] { accent-color: var(--y); width: 1.05rem; height: 1.05rem; vertical-align: middle; }
+::placeholder { color: #9aa0ab; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}

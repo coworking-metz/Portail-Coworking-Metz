@@ -1,0 +1,68 @@
+<h3 id="bienvenue-au-poulailler-">Bonjour [phpcode slug="current-username"]
+<small>et bienvenue au Poulailler !</small></h3>
+Vous allez découvrir notre espace de coworking en tant que coworkeur/euse "nomade" (*). Voici toutes les informations nécessaires pour que votre journée parmi nous soit agréable et productive.
+
+Pour gérer votre journée et simplifier toutes vos démarches, nous vous invitons à <a href="https://dev.coworking-metz.fr/application-compagnon-coworking/">télécharger notre application mobile</a>
+
+<hr />
+
+<h4 id="🛠-comment-bien-commencer-">🛠 <strong>Comment bien commencer ?</strong></h4>
+<div class="cl-preview-section">
+<ul>
+ 	<li><strong>Nos espaces :</strong>
+<ul>
+ 	<li><strong>La salle détente</strong> (avec canapés et machine à café) est ouverte à tous et toutes (mais visios et appels y sont interdits).</li>
+ 	<li><strong>La salle collaborative</strong> (avec tables rondes deux cabines d'appels) est dédiée aux visio et appels.</li>
+ 	<li><strong>L'open space principal</strong> (derrière la porte avec un hublot) vous vous installez où vous voulez! <strong>Mais chut! C'est un espace silencieux 🤫🔇</strong>.</li>
+ 	<li><strong>Le p'ti poulailler</strong> (En racine haute) un second open space lui aussi accessible à tous et toutes (et là aussi le silence est de mise)</li>
+</ul>
+</li>
+ 	<li><strong>Le réseau Wi-Fi</strong> :
+<ul>
+ 	<li><strong>Nom du réseau</strong> : Wifi-du-Poulailler</li>
+ 	<li><strong>Mot de passe</strong> : <code>Poulailler</code></li>
+</ul>
+</li>
+ 	<li><strong>Détection automatique :</strong> Restez simplement connecté à notre réseau wifi avec votre appareil identifié pendant toute la durée de votre présence au coworking</li>
+</ul>
+</div>
+<div class="cl-preview-section">
+
+<hr />
+
+</div>
+<h4 id="☕-vos-avantages-inclus">🎁 <strong>Vos avantages inclus</strong></h4>
+<ul>
+ 	<li><strong>Accès au parking</strong> : Profitez de notre parking gratuit. <a href="https://dev.coworking-metz.fr/application-compagnon-coworking/">Comment faire ?</a></li>
+ 	<li><strong>Espace détente &amp; café</strong> : Prenez une pause et savourez un café, ou une boisson chaude. C’est inclus dans votre journée.</li>
+ 	<li><strong>Accès à la cantina au tarif résident</strong> : chaque jours notre traiteur “L’amour food” vous propose un choix variés de plats et de desserts pour tous les goûts. <a href="https://lamourfood.fr/a-la-carte/">En savoir plus</a></li>
+</ul>
+
+<hr />
+
+<div class="cl-preview-section">
+<h4 id="💬-besoin-d’aide-">💬 <strong>Besoin d’aide ?</strong></h4>
+</div>
+<div class="cl-preview-section">
+<ul>
+ 	<li>Contactez nous sur <a href="#ouvrir-brevo">notre module de chat</a> et posez vos questions en ligne, nous répondons en quelques minutes.</li>
+ 	<li>Les membres de l’équipe et nos coworkeurs expérimentés sont disponibles sur place pour vous informer.</li>
+</ul>
+</div>
+
+<hr />
+
+<h4 id="🕒-quelques-rappels-importants">🕒 <strong>Quelques rappels importants</strong></h4>
+<ul>
+ 	<li><strong>Horaires d’ouverture</strong> : 8h - 18h.</li>
+ 	<li><strong>Fin de journée</strong> : Merci de ne pas rester la dernière personne sur place.</li>
+</ul>
+
+<hr />
+
+Nous vous souhaitons une excellente journée au Poulailler ! 😊
+Si vous avez des suggestions ou des remarques, <a href="#ouvrir-brevo">n’hésitez pas à nous en faire part ici</a>.
+
+&nbsp;
+
+*: On qualifie de "nomade" toute personne qui va fréquenter notre espace de manière ponctuelle et qui n'a donc pas vocation à devenir adhérent régulier de notre association. Si vous prévoyez de venir de manière régulière (même si ce n'est qu'une fois pas mois) vous devriez plutôt envisager l'adhésion. <a href="#ouvrir-brevo">Contactez-nous pour en savoir plus !</a>

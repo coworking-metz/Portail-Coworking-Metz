@@ -1,0 +1,11 @@
+[vc_row][vc_column][vc_column_text css=".vc_custom_1714195873088{margin-bottom: 10px !important;}"][phpcode slug=api_user_balance_app][/vc_column_text][vc_empty_space height="50px"][/vc_column][/vc_row][vc_row][vc_column][vc_column_text css=".vc_custom_1602427277627{margin-bottom: 10px !important;}"]
+<h2>Tickets / Abos</h2>
+[/vc_column_text][product_category per_page="12" columns="4" orderby="menu_order title" order="ASC" category="abonnements-tickets"][/vc_column][/vc_row][vc_row][vc_column][vc_column_text css=".vc_custom_1714459945865{margin-bottom: 10px !important;}"]
+<h2>Tickets / Abos à tarifs réduits</h2>
+[/vc_column_text][product_category per_page="12" columns="4" orderby="menu_order title" order="ASC" category="tarifs-reduits"][/vc_column][/vc_row][vc_row][vc_column][vc_column_text css=".vc_custom_1790936277787{margin-bottom: 10px !important;}"]
+<h2>Tickets résident-e-s Bliiida</h2>
+[/vc_column_text][product_category per_page="12" columns="4" orderby="menu_order title" order="ASC" category="residents-blida"][/vc_column][/vc_row][vc_row][vc_column][vc_column_text css=".vc_custom_1714197975742{margin-bottom: 10px !important;}"]
+<h2>Divers</h2>
+[/vc_column_text][product_category per_page="12" columns="4" orderby="menu_order title" order="ASC" category="effort-collectif"][/vc_column][/vc_row][vc_row][vc_column][vc_column_text css=".vc_custom_1714197983159{margin-bottom: 10px !important;}"]
+<h2>Adhésion</h2>
+[/vc_column_text][product_category per_page="12" columns="4" orderby="menu_order title" order="ASC" category="autres"][/vc_column][/vc_row]

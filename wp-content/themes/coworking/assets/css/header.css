@@ -1,0 +1,88 @@
+/* Header : sticky discret, navigation, actions, burger et panneau mobile */
+.cw-header { position: sticky; top: 0; z-index: 1000; isolation: isolate; border-bottom: 1px solid transparent; transition: box-shadow .2s, border-color .2s; }
+/* Le flou est porté par un pseudo-élément : un backdrop-filter sur le header ferait de lui le bloc conteneur du panneau fixed */
+.cw-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #ffffffee; backdrop-filter: saturate(1.4) blur(10px); }
+.cw-header.is-scrolled { border-bottom-color: var(--line); box-shadow: 0 4px 20px #1a1e260f; }
+.admin-bar .cw-header { top: 32px; }
+@media (max-width: 782px) { .admin-bar .cw-header { top: 46px; } }
+.cw-header__bar { display: flex; align-items: center; gap: 1.5rem; min-height: var(--header-h); transition: min-height .2s; }
+.cw-header.is-scrolled .cw-header__bar { min-height: 60px; }
+
+/* Logo SVG + « depuis 2014 » calé sur la ligne « COWORKING METZ » du logo (même police : Montserrat Light).
+   Toutes les dimensions dérivent de --h (hauteur du logo) : le libellé suit le logo à toute taille. */
+.cw-brand { --h: 44px; display: inline-flex; align-items: center; gap: 0; text-decoration: none; font-weight: 700; flex: none; }
+.cw-header.is-scrolled .cw-brand { --h: 38px; }
+/* Sélecteur renforcé : sur Mon compte le CSS WooCommerce par défaut (.woocommerce-page img { height:auto }) est encore chargé */
+.cw-brand .cw-brand__logo, .cw-brand img.cw-brand__logo { display: block; height: var(--h); width: auto; max-width: none; transition: height .2s; }
+.cw-brand__since {
+    align-self: flex-end;
+    margin: 0 0 calc(var(--h) * .104) calc(var(--h) * -.2375 + 1.5em);
+    font: 300 calc(var(--h) * .199)/1 'Montserrat', 'Poppins', system-ui, sans-serif;
+    letter-spacing: .02em; text-transform: uppercase; color: #000; white-space: nowrap; transition: font-size .2s, margin .2s;
+}
+.cw-brand__name { display: block; line-height: 1.15; font-size: 1.02rem; }
+.cw-brand__name small { display: block; font-weight: 400; font-size: .7rem; color: var(--mut); }
+
+.cw-nav { flex: 1; display: flex; justify-content: center; }
+.cw-menu { display: flex; align-items: center; gap: .2rem; list-style: none; margin: 0; padding: 0; }
+.cw-menu > li { position: relative; }
+.cw-menu a { display: block; padding: .55rem .9rem; border-radius: var(--r-sm); font-weight: 600; font-size: .93rem; text-decoration: none; transition: .15s; }
+.cw-menu a:hover, .cw-menu .current-menu-item > a, .cw-menu a[aria-current] { background: var(--y-soft); }
+.cw-menu .current-menu-item > a, .cw-menu a[aria-current] { color: var(--ink); font-weight: 700; }
+
+/* Sous-menus : liste déroulante simple */
+.cw-menu .sub-menu { position: absolute; left: 0; top: 100%; min-width: 220px; list-style: none; margin: 0; padding: .5rem; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translateY(6px); transition: .18s var(--ease); }
+.cw-menu li:hover > .sub-menu, .cw-menu li:focus-within > .sub-menu, .cw-menu li.is-open > .sub-menu { opacity: 1; visibility: visible; transform: none; }
+.cw-submenu-toggle { display: none; }
+@media (min-width: 961px) {
+    .cw-menu .menu-item-has-children > a { padding-right: 1.9rem; position: relative; }
+    .cw-submenu-toggle { display: block; position: absolute; right: .35rem; top: 50%; transform: translateY(-50%); width: 1.6rem; height: 1.6rem; border: 0; background: none; cursor: pointer; color: inherit; padding: 0; }
+}
+
+.cw-header__actions { display: flex; align-items: center; gap: .4rem; margin-left: auto; flex: none; }
+.cw-iconlink { position: relative; display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .7rem; border-radius: var(--r-sm); text-decoration: none; font-weight: 600; font-size: .88rem; transition: .15s; }
+.cw-iconlink:hover { background: var(--y-soft); }
+.cw-iconlink.is-in .cw-icon { color: var(--y-dark); }
+.cw-badge { position: absolute; top: 0; right: 0; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--y); color: var(--ink); font-size: .68rem; font-weight: 800; line-height: 18px; text-align: center; }
+.cw-badge.is-empty { display: none; }
+.cw-header__cta { margin-left: .4rem; white-space: nowrap; }
+
+/* Burger + panneau plein écran (mobile) */
+.cw-burger { display: none; width: 46px; height: 46px; align-items: center; justify-content: center; border: 0; background: var(--cream); border-radius: var(--r-sm); cursor: pointer; color: var(--ink); }
+.cw-burger__close { display: none; }
+.cw-burger[aria-expanded="true"] .cw-burger__open { display: none; }
+.cw-burger[aria-expanded="true"] .cw-burger__close { display: inline-flex; }
+.cw-panel { display: none; }
+
+@media (max-width: 960px) {
+    .cw-nav, .cw-header__cta, .cw-header__actions .cw-account { display: none; }
+    .cw-header__actions .cw-cart { display: inline-flex; }
+    .cw-burger { display: inline-flex; }
+
+    /* Sans JS : le menu reste accessible, simplement sous le header */
+    .cw-panel { display: block; border-top: 1px solid var(--line); background: #fff; padding: 1rem var(--gutter) 1.5rem; }
+    .js .cw-panel {
+        position: fixed; inset: 0; top: var(--panel-top, var(--header-h)); z-index: 999; overflow-y: auto; border: 0;
+        opacity: 0; visibility: hidden; transform: translateY(-8px); transition: .22s var(--ease);
+        background: #fff; padding: 1.5rem var(--gutter) 2rem;
+    }
+    .js .cw-panel.is-open { opacity: 1; visibility: visible; transform: none; }
+    .cw-panel__inner { max-width: 520px; margin: 0 auto; }
+    .cw-menu--panel { flex-direction: column; align-items: stretch; gap: 0; }
+    .cw-menu--panel > li { border-bottom: 1px solid var(--line); }
+    .cw-menu--panel a { font-size: 1.35rem; font-weight: 700; padding: 1rem .2rem; letter-spacing: -.01em; background: none !important; box-shadow: none !important; border-radius: 0; }
+    .cw-menu--panel .sub-menu { position: static; opacity: 1; visibility: visible; transform: none; border: 0; box-shadow: none; padding: 0 0 .6rem 1rem; background: none; }
+    .cw-menu--panel .sub-menu a { font-size: 1.05rem; font-weight: 500; padding: .5rem .2rem; }
+    .cw-panel__actions { display: grid; gap: .7rem; margin-top: 1.6rem; }
+    .cw-panel__actions .cw-account { display: inline-flex; }
+    .cw-panel__foot { margin-top: 1.6rem; font-size: .85rem; color: var(--mut); }
+}
+@media (min-width: 961px) { .cw-panel { display: none !important; } }
+
+@media (max-width: 480px) { .cw-brand__since { display: none; } }
+
+/* Entrée « Admin Coworking » : picto tableau de bord seul (desktop) */
+.cw-menu a.cw-menu__icon { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; padding: 0; border-radius: var(--r-sm); color: inherit; }
+.cw-menu a.cw-menu__icon:hover, .cw-menu a.cw-menu__icon:focus-visible { background: var(--y-soft); }
+@media (min-width: 961px) { .cw-menu .menu-item-has-children > a.cw-menu__icon { padding-right: 0; margin-right: 1rem; } .cw-menu .menu-item-has-children > a.cw-menu__icon + .cw-submenu-toggle { right: -.2rem; width: 1.3rem; } }
+.cw-menu a.cw-menu__iconlink { display: inline-flex; align-items: center; gap: .6rem; }

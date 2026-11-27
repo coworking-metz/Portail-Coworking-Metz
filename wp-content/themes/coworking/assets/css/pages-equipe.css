@@ -1,0 +1,40 @@
+/* Mon compte > Mon équipe : pictos SVG en remplacement des emoji (aucun bord coloré). */
+.cw-ico { display: inline-block; flex: none; vertical-align: -0.2em; }
+
+/* Boutons-icônes (actions du tableau) : carrés 40x40, bord fin neutre, fond teinté au survol */
+.cw-eq-action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border: 1px solid rgba(0, 0, 0, 0.12);
+	border-radius: 10px;
+	background: transparent;
+	color: inherit;
+	text-decoration: none;
+	transition: background-color .15s, color .15s;
+}
+.cw-eq-action:hover,
+.cw-eq-action:focus-visible { background: rgba(0, 0, 0, 0.06); }
+.cw-eq-action--danger:hover,
+.cw-eq-action--danger:focus-visible { background: rgba(200, 40, 40, 0.1); color: #b42318; }
+.cw-eq-action:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.cw-eq-action[aria-disabled="true"],
+.cw-eq-action.is-disabled { opacity: .45; pointer-events: none; }
+
+/* Pastille d'état (abonnement) */
+.cw-eq-status {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+}
+.cw-eq-status.is-ok { background: rgba(22, 130, 70, 0.12); color: #137a3f; }
+.cw-eq-status.is-ko { background: rgba(200, 40, 40, 0.10); color: #b42318; }
+
+/* Légende */
+.cw-eq-legend ul { list-style: none; margin: .4rem 0 0; padding: 0; }
+.cw-eq-legend li { display: flex; align-items: center; gap: .45rem; margin: 0 0 .25rem; }

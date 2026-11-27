@@ -1,0 +1,83 @@
+<p style="text-align: center;">Le coworking metz à votre disposition une imprimante laser couleur recto/verso dans l'espace de bureau.</p>
+<img class="wp-image-37386 size-full alignright" src="https://dev.coworking-metz.fr/wp-content/uploads/2025/08/Brother-DCP‑L3560CDW.png" alt="" width="300" />
+<h2 id="imprimer">Imprimer depuis votre ordinateur</h2>
+Ajouter l’imprimante <strong>Brother DCP‑L3560CDW</strong> quand vous êtes connecté au Wi‑Fi du Poulailler.
+<div>
+
+Nom de l’imprimante : <kbd>DCP‑L3560CDW</kbd>
+Adresse ip: <kbd>192.168.20.133</kbd>
+
+</div>
+<div>Assurez‑vous d’être connecté au <strong>réseau Wi‑Fi du Poulailler</strong> avant d’ajouter l’imprimante.</div>
+<h3>Windows 10 / 11</h3>
+<ol>
+ 	<li>Connectez‑vous au Wi‑Fi <strong>Wifi‑du‑Poulailler</strong>.</li>
+ 	<li>Ouvrez <em>Paramètres</em> → <em>Périphériques</em> → <em>Imprimantes et scanners</em>.</li>
+ 	<li>Cliquez sur <em>Ajouter une imprimante ou un scanner</em> et attendez quelques secondes.</li>
+ 	<li>Sélectionnez <strong>Brother DCP‑L3560CDW</strong> puis cliquez sur <em>Ajouter</em>.</li>
+ 	<li>Si elle n’apparaît pas : choisissez <em>L’imprimante que je veux n’est pas répertoriée</em> → ajout par <em>nom d’hôte ou adresse IP</em> et saisissez <strong>DCP‑L3560CDW</strong> (ou l’adresse IP fournie <kbd>192.168.20.133</kbd>).</li>
+ 	<li>Laissez Windows installer le pilote si demandé.</li>
+</ol>
+<h3>macOS (Monterey, Ventura, Sonoma…)</h3>
+<ol>
+ 	<li>Connectez‑vous au Wi‑Fi <strong>Wifi‑du‑Poulailler</strong>.</li>
+ 	<li>Ouvrez <em>Réglages Système</em> → <em>Imprimantes et scanners</em>.</li>
+ 	<li>Cliquez sur <em>Ajouter une imprimante, un scanner ou un fax</em> (<em>+</em>).</li>
+ 	<li>Sélectionnez <strong>Brother DCP‑L3560CDW</strong> puis <em>Ajouter</em>.</li>
+ 	<li>Si elle n’apparaît pas : onglet <em>IP</em> → protocole <em>IPP</em> → indiquez le nom d’hôte ou l’IP <kbd>192.168.20.133</kbd>.</li>
+</ol>
+<h3>Astuce &amp; dépannage</h3>
+Si l'installation échoue, ou qu'après l'installation les impressions ne se lancent pas :
+<ul>
+ 	<li style="list-style-type: none;">
+<ul>
+ 	<li>sous Windows, installez le <a href="/wp-content/uploads/drivers-Brother-DCP‑L3560CDW-Y21C_C1-hostm-D1.EXE">driver officiel Brother disponible ici</a>.</li>
+ 	<li>sous MacOs, suivez la <a href="https://support.brother.com/g/b/faqend.aspx?c=fr&amp;lang=fr&amp;prod=dcpl3560cdw_us_eu_as&amp;faqid=faq00100735_000">procédure d'installation AirPrint sur cette page</a>.</li>
+ 	<li>vérifiez que vous êtes bien sur le bon Wi‑Fi, désactivez un éventuel VPN puis réessayez.</li>
+ 	<li>Alternative : Si rien ne marche, vous avez la possibilité d'imprimer un document au format pdf depuis le site du coworking. Allez dans <a href="/print">Mon compte &gt; Infos &amp; Outils &gt; Imprimer</a> et suivez ensuite les indications de l'écran</li>
+</ul>
+</li>
+</ul>
+<h2 id="scanner">Scanner un document</h2>
+Vous pouvez scanner/numériser un document avec l'imprimante multifonction du coworking. Le principe est de donner une adresse e-mail de destination, et le fichier numérisé y sera automatiquement envoyé.
+
+Voici la procédure à suivre:
+
+&nbsp;
+
+Tout d'abord, sur l'écran de l'imprimante, appuyez sur Numériser
+
+<img class="alignnone size-medium wp-image-37463" src="https://dev.coworking-metz.fr/wp-content/uploads/2025/09/2025-09-19-10.11.26-750x563.jpg" alt="" width="750" height="563" />
+
+&nbsp;
+
+Ensuite, choisir "Numériser un document vers un service cloud. vers Web"
+
+<img class="alignnone size-medium wp-image-37464" src="https://dev.coworking-metz.fr/wp-content/uploads/2025/09/2025-09-19-10.11.36-750x563.jpg" alt="" width="750" height="563" />
+
+&nbsp;
+
+Ensuite choisir "Numérisation simple vers un e-mail"
+
+<img class="alignnone size-medium wp-image-37468" src="https://dev.coworking-metz.fr/wp-content/uploads/2025/09/2025-09-19-10.11.48-2-750x563.jpg" alt="" width="750" height="563" />
+
+&nbsp;
+
+Sur cette page s'affichent tous les comptes de coworkers déjà existants. Si le votre existe, choisissez le, sinon, vous devez ajouter le votre en cliquant sur "Modifier compte".
+
+<img class="alignnone size-medium wp-image-37465" src="https://dev.coworking-metz.fr/wp-content/uploads/2025/09/2025-09-19-10.11.58-750x563.jpg" alt="" width="750" height="563" />
+
+Allez sur "Editer l'adresse e-mail"
+
+<img class="alignnone size-medium wp-image-37469" src="https://dev.coworking-metz.fr/wp-content/uploads/2025/09/2025-09-19-10.12.06-2-750x563.jpg" alt="" width="750" height="563" />
+
+Sur l'écran suivant, entrez votre e-mail, puis validez avec Ok
+
+<img class="alignnone size-medium wp-image-37470" src="https://dev.coworking-metz.fr/wp-content/uploads/2025/09/2025-09-19-10.12.35-2-750x563.jpg" alt="" width="750" height="563" />
+
+Le prochain écran vous permet de saisir votre nom. Validez pour continuer
+
+<img class="alignnone size-medium wp-image-37466" src="https://dev.coworking-metz.fr/wp-content/uploads/2025/09/2025-09-19-10.12.45-750x563.jpg" alt="" width="750" height="563" />
+
+Vous arrivez ensuite sur la page de numérisation. Laissez les paramètres par défaut, disposez vos documents dans le bac de chargement (vous pouvez déposer plusieurs feuilles dans le bac, elles seront toutes numérisée ensemble)
+<img class="alignnone size-medium wp-image-37471" src="https://dev.coworking-metz.fr/wp-content/uploads/2025/09/Capture-decran-2025-09-19-114452-750x601.jpg" alt="" width="750" height="601" />

@@ -39,7 +39,7 @@ if ($status == 'device-added-random') {
     ]);
 }
 
-$devices = getDevices();
+$devices = getDevices() ?: []; // API tickets injoignable (ex. site de dev) : liste vide plutôt qu erreur fatale
 
 $okToDelete = count($devices) > 1;
 

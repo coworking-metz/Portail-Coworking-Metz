@@ -1,0 +1,239 @@
+/* ==========================================================================
+   Notifications (toasts) — relooking
+   Balisage produit par mu-plugins/notifications (PHP + JS) :
+   .notification[data-type][data-visible] > div > (div > figure + p(.titre + span)) + .cta + button
+   Types : default, success, warning, error. Positions : (bas-gauche), .top-left, .top-right, .bottom-right
+   ========================================================================== */
+body .notification {
+    --color: var(--ink, #1a1e26);
+    --accent: var(--y, #eab234);
+    --tint: #fff4d6;
+    --background: #fff;
+    position: fixed;
+    box-sizing: border-box;
+    z-index: 9999999999;
+    width: calc(100% - 2rem);
+    max-width: 26rem;
+    margin: 1rem;
+    padding: 1rem 2.75rem 1rem 1.1rem;
+    background: var(--background);
+    color: var(--color);
+    font-family: inherit;
+    font-size: .875rem;
+    line-height: 1.45;
+    border: 1px solid #ece7da;
+    border-radius: 16px;
+    box-shadow: 0 2px 6px rgba(26, 30, 38, .08), 0 18px 40px rgba(26, 30, 38, .16);
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    /* état masqué : léger glissement vertical + fondu (au lieu de l'envol latéral) */
+    transform: translateY(1.25rem);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .25s ease;
+}
+
+body .notification.top-left,
+body .notification.top-right {
+    transform: translateY(-1.25rem);
+}
+
+body .notification[data-visible="true"] {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Types : sélecteur renforcé pour battre les règles historiques (.notification[data-type=...]) */
+body .notification[data-type] {
+    color: var(--ink, #1a1e26);
+    border: 1px solid #ece7da;
+}
+
+body .notification[data-type="success"] {
+    --accent: #1f9d55;
+    --tint: #e3f6ea;
+}
+
+body .notification[data-type="warning"] {
+    --accent: #e0a100;
+    --tint: #fff1c7;
+}
+
+body .notification[data-type="error"] {
+    --accent: #d64545;
+    --tint: #fde6e6;
+}
+
+/* Contenu */
+body .notification>div {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    flex: 1;
+    min-width: 0;
+}
+
+body .notification>div>div {
+    display: flex;
+    gap: .85rem;
+    align-items: flex-start;
+}
+
+body .notification>div>div>p {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    margin: 0;
+    min-width: 0;
+}
+
+body .notification figure {
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+    margin: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--tint);
+}
+
+body .notification figure>img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+body .notification .titre {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    font-weight: 700;
+    font-size: .95rem;
+    letter-spacing: -.01em;
+    color: var(--ink, #1a1e26);
+}
+
+/* Pastille d'icône (remplace les emojis) */
+body .notification .titre::before {
+    content: "i";
+    flex: 0 0 auto;
+    display: inline-grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    border-radius: 50%;
+    background: var(--tint);
+    color: var(--ink, #1a1e26);
+    font-size: .78rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+body .notification[data-type="success"] .titre::before {
+    content: "✓";
+    color: #1a7a43;
+}
+
+body .notification[data-type="warning"] .titre::before {
+    content: "!";
+    color: #9a6f00;
+}
+
+body .notification[data-type="error"] .titre::before {
+    content: "✕";
+    color: #b32d2d;
+}
+
+body .notification span {
+    color: #4b5563;
+}
+
+body .notification a {
+    color: var(--ink, #1a1e26);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+body .notification a:hover {
+    text-decoration-color: currentColor;
+}
+
+/* Bouton d'action */
+body .notification .cta {
+    display: flex;
+    justify-content: flex-end;
+}
+
+body .notification a.button {
+    display: inline-flex;
+    align-items: center;
+    padding: .55rem 1rem;
+    border-radius: 999px;
+    background: var(--ink, #1a1e26);
+    color: #fff;
+    font-weight: 700;
+    font-size: .82rem;
+    text-decoration: none;
+    transition: background .15s ease, transform .15s ease;
+}
+
+body .notification a.button:hover {
+    background: var(--ink2, #2b3140);
+    transform: translateY(-1px);
+}
+
+/* Bouton de fermeture */
+body .notification button {
+    position: absolute;
+    top: .6rem;
+    right: .6rem;
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #6b7280;
+    font-size: .8rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease;
+}
+
+body .notification button:hover {
+    background: #f1ede2;
+    color: var(--ink, #1a1e26);
+}
+
+/* Conteneurs non interactifs focalisés par script (role=alert, WooCommerce account-i18n.js) : pas d anneau épais autour de la carte ; les boutons et liens gardent le leur */
+body .notification:focus,
+body .notification:focus-visible { outline: none; }
+
+body .notification button:focus-visible,
+body .notification a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body .notification {
+        transition: none;
+    }
+}
+
+@media (max-width: 599px) {
+    body .notification {
+        max-width: none;
+        margin: .75rem;
+        width: calc(100% - 1.5rem);
+    }
+}

@@ -1,0 +1,69 @@
+<strong>Dernière mise à jour : Janvier 2025
+</strong>
+
+La présente politique décrit comment l’association Coworking Metz collecte, utilise, stocke et protège les données personnelles de ses membres conformément au Règlement Général sur la Protection des Données (RGPD).
+<h4>1. <strong>Responsable du traitement</strong></h4>
+L’association Coworking Metz, dont le siège social est situé au 7, avenue de Blida, 57000 Metz, est responsable du traitement des données personnelles collectées.
+<h4>2. <strong>Données collectées</strong></h4>
+Nous collectons les données suivantes :
+<ul>
+ 	<li><strong>Données d’identification</strong> : nom, prénom, adresse e-mail, numéro de téléphone, adresse postale.</li>
+ 	<li><strong>Données d’utilisation</strong> : connexion au réseau Wi-Fi, fréquentation des locaux (gestion des présences via les appareils connectés au réseau).</li>
+ 	<li><strong>Données financières</strong> : informations liées aux paiements (adhésions, abonnements, tickets).</li>
+ 	<li><strong>Autres informations</strong> : préférences, retours lors d’enquêtes ou de sondages internes.</li>
+</ul>
+<h4>3. <strong>Finalités du traitement</strong></h4>
+Les données collectées sont utilisées pour :
+<ul>
+ 	<li>Gérer les adhésions et abonnements ;</li>
+ 	<li>Faciliter l’accès aux espaces de coworking ;</li>
+ 	<li>Envoyer des informations relatives aux événements et services ;</li>
+ 	<li>Garantir la sécurité des locaux et des équipements ;</li>
+ 	<li>Respecter nos obligations légales et statutaires.</li>
+</ul>
+<h4>4. <strong>Base légale du traitement</strong></h4>
+Les traitements de vos données reposent sur :
+<ul>
+ 	<li><strong>Le consentement</strong> : pour l’envoi de newsletters ou de communications marketing.</li>
+ 	<li><strong>L’exécution contractuelle</strong> : pour la gestion des abonnements et l’accès aux services.</li>
+ 	<li><strong>L’intérêt légitime</strong> : pour assurer la sécurité des locaux et améliorer nos services.</li>
+ 	<li><strong>Le respect des obligations légales</strong>.</li>
+</ul>
+<h4>5. <strong>Stockage des données</strong></h4>
+Vos données sont stockées de manière sécurisée :
+<ul>
+ 	<li>Hébergement sur des serveurs conformes au RGPD.</li>
+ 	<li>Accès restreint aux seules personnes habilitées.</li>
+</ul>
+Durée de conservation :
+<ul>
+ 	<li>Données administratives : 3 ans après la fin de l’adhésion.</li>
+ 	<li>Données financières : 10 ans (conformément aux obligations fiscales).</li>
+ 	<li>Données relatives aux connexions réseau : 1 an.</li>
+</ul>
+<h4>6. <strong>Partage des données</strong></h4>
+Vos données peuvent être partagées avec :
+<ul>
+ 	<li>Nos prestataires techniques (hébergement, maintenance) ;</li>
+ 	<li>Les autorités légales, en cas d’obligation légale ;</li>
+ 	<li>Aucune donnée n’est vendue ou cédée à des tiers.</li>
+</ul>
+<h4>7. <strong>Vos droits</strong></h4>
+Conformément au RGPD, vous disposez des droits suivants :
+<ul>
+ 	<li><strong>Droit d’accès</strong> : connaître les données collectées à votre sujet ;</li>
+ 	<li><strong>Droit de rectification</strong> : demander la correction des données inexactes ;</li>
+ 	<li><strong>Droit à l’effacement</strong> : demander la suppression de vos données dans certaines conditions ;</li>
+ 	<li><strong>Droit à la portabilité</strong> : récupérer vos données dans un format lisible ;</li>
+ 	<li><strong>Droit d’opposition</strong> : refuser certains traitements ;</li>
+ 	<li><strong>Droit de limitation</strong> : restreindre le traitement de vos données.</li>
+</ul>
+Pour exercer vos droits, contactez-nous à : <strong><a href="mailto:contact@coworking-metz.fr">contact@coworking-metz.fr</a></strong>
+<h4>8. <strong>Sécurité des données</strong></h4>
+Nous mettons en œuvre des mesures techniques et organisationnelles pour protéger vos données contre tout accès non autorisé, perte ou altération.
+<h4>9. <strong>Cookies</strong></h4>
+Notre site utilise des cookies pour améliorer l’expérience utilisateur et analyser le trafic. Vous pouvez paramétrer vos préférences via notre bandeau cookies Consent Management Platform n°92.
+
+Vous pouvez modifier vos choix à tout moment : [phpcode slug="rgpd-consent"]
+<h4>10. <strong>Réclamations</strong></h4>
+Si vous estimez que vos droits ne sont pas respectés, vous pouvez déposer une plainte auprès de la <strong>CNIL</strong> (<a href="http://www.cnil.fr">www.cnil.fr</a>).
