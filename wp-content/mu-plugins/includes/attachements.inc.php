@@ -6,8 +6,10 @@
  * Insère une pièce jointe à partir d'un fichier.
  *
  * @param string $file_path Chemin vers le fichier à insérer.
- * @param array  $data      Données supplémentaires pour le post de la pièce jointe.
- * @param array  $meta      Métadonnées ACF pour la pièce jointe.
+ * @param array  $data      Données supplémentaires pour le post de la pièce jointe (post_title, alt, et `filename` :
+ *                          nom de fichier souhaité, sans extension, à la place du nom du fichier source).
+ * @param array  $meta      Métadonnées ACF pour la pièce jointe. Une valeur déjà renseignée n'est jamais écrasée
+ *                          sur une pièce jointe existante (ex. `original`).
  * @param int    $width     Largeur pour redimensionner l'image. Par défaut null.
  * 
  * @return int|bool L'ID de la pièce jointe ou false en cas d'échec.
@@ -21,11 +23,15 @@ function insert_attachment_from_file($file_path, $data = [], $meta = [], $width 
 
 
     $hash = md5_file($file_path);
+    $filename = $data['filename'] ?? null;
+    unset($data['filename']);
+    $created = false;
 
     if ($attach = get_attachement_by_hash($hash)) {
         $attach_id = $attach->ID;
     }
     if (!$attach) {
+        $created = true;
         $image_info = getimagesize($file_path);
         $image_extensions = array(
             IMAGETYPE_GIF => 'gif',
@@ -38,7 +44,7 @@ function insert_attachment_from_file($file_path, $data = [], $meta = [], $width 
         if (!$ext) {
             return;
         }
-        $upload = wp_upload_bits(basename($file_path) . '.' . $ext, null, file_get_contents($file_path));
+        $upload = wp_upload_bits(($filename ?: basename($file_path)) . '.' . $ext, null, file_get_contents($file_path));
         if (!empty($upload['error'])) {
             return false;
         }
@@ -56,7 +62,7 @@ function insert_attachment_from_file($file_path, $data = [], $meta = [], $width 
 
         $file_name = basename($file_path);
         $file_type = wp_check_filetype($file_name, null);
-        $attachment_title = sanitize_file_name(pathinfo($file_name, PATHINFO_FILENAME));
+        $attachment_title = $data['post_title'] ?? sanitize_file_name(pathinfo($file_name, PATHINFO_FILENAME));
         $wp_upload_dir = wp_upload_dir();
 
         $post_info = array(
@@ -93,6 +99,11 @@ function insert_attachment_from_file($file_path, $data = [], $meta = [], $width 
     update_field('hash', $hash, $attach_id);
 
     foreach ($meta as $k => $v) {
+        // Pièce jointe réutilisée (même empreinte) : on ne remplace pas une valeur existante (ex. `original`
+        // d'un autre coworker), sans quoi deux coworkers se disputaient la même image.
+        if (!$created && get_post_meta($attach_id, $k, true) !== '') {
+            continue;
+        }
         update_field($k, $v, $attach_id);
     }
     return $attach_id;
@@ -106,9 +117,15 @@ function insert_attachment_from_file($file_path, $data = [], $meta = [], $width 
  */
 function get_attachement_by_hash($hash)
 {
-    $attach = get_post_by_meta('hash', $hash, 'attachment');
+    // Requête directe : le résultat de get_posts() est mis en cache et pouvait être périmé (doublons d'import).
+    global $wpdb;
+    $id = (int) $wpdb->get_var($wpdb->prepare(
+        "SELECT pm.post_id FROM {$wpdb->postmeta} pm JOIN {$wpdb->posts} p ON p.ID = pm.post_id
+         WHERE pm.meta_key = 'hash' AND pm.meta_value = %s AND p.post_type = 'attachment' ORDER BY pm.post_id ASC LIMIT 1",
+        $hash
+    ));
 
-    return $attach;
+    return $id ? get_post($id) : null;
 }
 
 

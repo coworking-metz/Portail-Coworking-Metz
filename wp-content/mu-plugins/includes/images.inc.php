@@ -17,19 +17,28 @@ return true;
     if($payload['response'] === 'true') return true;
 }
 
-function generer_image_alpha($url)
+/**
+ * Version détourée d'une photo du site (options « polaroids » : photo par défaut, visiteur, nomade…).
+ * Créée une seule fois puis mémorisée : pas de recherche ni d'appel au service à chaque requête de l'API.
+ *
+ * @param string      $url URL de la photo source.
+ * @param string|null $key Nom de l'option (photo_par_defaut…), pour nommer le détourage dans la médiathèque.
+ * @return string|false URL de la version détourée.
+ */
+function generer_image_alpha($url, $key = null)
 {
-
-    $alpha = get_post_by_meta('original', $url, 'attachment');
-
-    if ($alpha) {
-        return wp_get_attachment_url($alpha->ID);
-    } else {
-        $api = 'https://tools.sopress.net/remove-background/?raw&force=true&crop=false&clientId=coworking-image-alpha&image=' . urlencode($url);
-        $alpha_url = file_get_contents($api);
-        $alpha_id = insert_attachment_from_file($alpha_url, [], ['original' => $url], 1000);
-        return wp_get_attachment_url($alpha_id);
+    if (!$url || !is_string($url)) {
+        return false;
     }
+    $cache = 'alpha_opt_' . md5($url);
+    $id = (int) get_transient($cache);
+    if (!$id || !get_post($id)) {
+        $id = alpha_get_or_create($url, alpha_option_label($key), 'coworking-image-alpha');
+        if ($id) {
+            set_transient($cache, $id, DAY_IN_SECONDS);
+        }
+    }
+    return $id ? wp_get_attachment_url($id) : false;
 }
 /**
  * Converts a PNG image to a JPEG image
