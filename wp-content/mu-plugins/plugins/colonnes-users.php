@@ -1,4 +1,21 @@
 <?php
+/**
+ * Dernier jour de présence d'après la liste d'activité du membre (triée du plus ancien au plus récent) :
+ * la dernière entrée qui n'est pas dans le futur (un abonnement couvre aussi des jours à venir).
+ */
+function cowo_derniere_presence($activity)
+{
+    $today = current_time('Y-m-d');
+    $last = false;
+    foreach ((array) $activity as $a) {
+        $d = $a['date'] ?? false;
+        if ($d && $d <= $today && (!$last || $d > $last)) {
+            $last = $d;
+        }
+    }
+    return $last;
+}
+
 
 /**
  * Ajoute des colonnes triables dans l'interface utilisateur du tableau des utilisateurs.
@@ -315,7 +332,7 @@ if (isset($_GET["_derniere_activite"])) {
             if(get_user_meta($user['wpUserId'], '_derniere_activite', true)) continue;
 
             $activity = tickets('/members/'.$user['_id'].'/activity');
-            $lastActivity = $activity[0]['date']??false;
+            $lastActivity = cowo_derniere_presence($activity);
             update_user_meta($user['wpUserId'], '_derniere_activite', $lastActivity );
             echo $user['wpUserId'].' - '.$user['email'].' - '.$lastActivity;
         }        
@@ -351,7 +368,7 @@ add_action('cron_derniere_activite', function() {
             // if(get_user_meta($user['wpUserId'], '_derniere_activite', true)) continue;
 
             $activity = tickets('/members/'.$user['_id'].'/activity');
-            $lastActivity = $activity[0]['date']??false;
+            $lastActivity = cowo_derniere_presence($activity);
         }
         if($uid) {
             update_user_meta($uid, '_derniere_activite', $lastActivity );

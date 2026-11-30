@@ -83,6 +83,8 @@ $ts = fn($date) => $date && $date !== '0000-00-00 00:00:00' ? (int) strtotime($d
         .cowo-pola-dl { margin-top: 0; padding-top: .35rem; padding-bottom: .35rem; display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .8rem; border-radius: 999px; background: var(--accent); color: #2a2c2b; font-size: .85rem; font-weight: 600; text-decoration: none; }
         .cowo-pola-dl:hover, .cowo-pola-dl:focus-visible { background: #f9b000; color: #000; }
         .cowo-pola-meta { margin-bottom: .6rem; }
+        .cowo-pola-seen strong { color: var(--ink); font-weight: 600; }
+        .cowo-pola-meta:not(.cowo-pola-seen) { margin-bottom: .1rem; }
         .cowo-pola-dl svg { width: 1em; height: 1em; }
         .cowo-polas-empty { margin: 2.5rem 0; color: var(--muted); text-align: center; font-size: 1.05rem; }
         @media (max-width: 600px) { .cowo-polas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem .9rem; } .cowo-polas-bar input, .cowo-polas-bar select { min-width: 0; width: 100%; } .cowo-polas-bar label { flex: 1 1 100%; } .cowo-polas-count { margin-left: 0; } }
@@ -167,11 +169,13 @@ $ts = fn($date) => $date && $date !== '0000-00-00 00:00:00' ? (int) strtotime($d
                 <input type="checkbox" class="cowo-pola-check" aria-label="Sélectionner <?= esc_attr($nom); ?>">
                 <a class="cowo-pola-photo" href="<?= esc_url($pdf); ?>" target="_blank" rel="noopener" aria-label="Ouvrir le PDF du polaroid de <?= esc_attr($nom); ?>">
                     <?php $pola = COWO_POLAROIDS_PDF_BASE . 'polaroid/size/%s/classic/' . (int) $row->id . '.jpg'; ?>
-                    <img src="<?= esc_url(sprintf($pola, 'small')); ?>" srcset="<?= esc_url(sprintf($pola, 'small')); ?> 300w, <?= esc_url(sprintf($pola, 'medium')); ?> 500w" sizes="(max-width: 600px) 45vw, 240px" width="300" height="366" alt="Polaroid de <?= esc_attr($nom); ?>" loading="lazy" decoding="async"<?php if ($img) { ?> data-fallback="<?= esc_url($img); ?>"<?php } ?>>
+                    <img data-src="<?= esc_url(sprintf($pola, 'small')); ?>" data-srcset="<?= esc_url(sprintf($pola, 'small')); ?> 300w, <?= esc_url(sprintf($pola, 'medium')); ?> 500w" sizes="(max-width: 600px) 45vw, 240px" width="300" height="366" alt="Polaroid de <?= esc_attr($nom); ?>" decoding="async"<?php if ($img) { ?> data-fallback="<?= esc_url($img); ?>"<?php } ?>>
                     </a>
                 <div class="cowo-pola-body">
                     <h3 class="cowo-pola-name"><?= esc_html($nom); ?></h3>
-                    <p class="cowo-pola-meta">Photo du <?= esc_html(date_i18n('j M Y', $ts($row->photo_date))); ?> · n° <?= (int) $row->id; ?></p>
+                    <p class="cowo-pola-meta">Photo du <?= esc_html(date_i18n('j M Y', $ts($row->photo_date))); ?></p>
+                    <p class="cowo-pola-meta cowo-pola-seen">Dernière présence :<br><strong><?= $ts($row->seen) ? esc_html(date_i18n('j M Y', $ts($row->seen))) : 'aucune'; ?></strong></p>
+                    <p class="cowo-pola-meta cowo-pola-seen">Dernière présence : <?= $ts($row->seen) ? esc_html(date_i18n('j M Y', $ts($row->seen))) : 'aucune'; ?></p>
                     <p class="cowo-pola-printed" <?= $pr['label'] ? '' : 'hidden'; ?> title="<?= esc_attr($pr['title']); ?>">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
                         <span>Imprimé le <span class="cowo-pola-printed-date"><?= esc_html($pr['label']); ?></span></span>
@@ -336,6 +340,27 @@ $ts = fn($date) => $date && $date !== '0000-00-00 00:00:00' ? (int) strtotime($d
             sort.addEventListener('change', apply);
             state.addEventListener('change', apply);
             apply();
+        })();
+        // Chargement des polaroïds : 2 à la fois, seulement ceux proches de l'écran. Le service photos rappelle WordPress
+        // pour chaque image : en charger beaucoup d'un coup sature les processus PHP et fait tomber tout le site.
+        (function () {
+            var imgs = [].slice.call(document.querySelectorAll('.cowo-pola-photo img[data-src]'));
+            var queue = [], active = 0, MAX = 2;
+            var pump = function () {
+                while (active < MAX && queue.length) {
+                    let img = queue.shift();
+                    active++;
+                    const done = function () { img.removeEventListener('load', done); img.removeEventListener('error', done); active--; pump(); };
+                    img.addEventListener('load', done); img.addEventListener('error', done);
+                    img.srcset = img.dataset.srcset; img.src = img.dataset.src;
+                }
+            };
+            var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); queue.push(e.target); } });
+                pump();
+            }, { rootMargin: '300px 0px' }) : null;
+            imgs.forEach(function (img) { if (io) io.observe(img); else queue.push(img); });
+            pump();
         })();
         document.querySelectorAll('.cowo-pola-photo img').forEach(function (img) {
         img.addEventListener('error', function () {
