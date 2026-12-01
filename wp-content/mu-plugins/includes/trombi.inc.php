@@ -70,11 +70,7 @@ function avent_add_tirage($user_id, $date_tirage)
     $tirages = avent_get_tirages();
     if (!isset($tirages[$date_tirage])) {
         $tirages[$date_tirage] = intval($user_id);
-        uksort($tirages, function ($a, $b) {
-            $dateA = DateTime::createFromFormat('d/m/Y', $a);
-            $dateB = DateTime::createFromFormat('d/m/Y', $b);
-            return $dateB <=> $dateA;
-        });        
+        krsort(); // clés au format Y-m-d
         // update_field('avent_tirages_' . date('Y'), json_encode($tirages), 'option');
         update_field('avent_tirages', json_encode($tirages), 'option');
     }

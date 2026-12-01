@@ -44,20 +44,6 @@ add_action(
             },
         ));
         register_rest_route('cowo/v1', '/trombi/avent/tirage', array(
-            'methods'  => 'POST',
-            'callback' => function ($request) {
-                $data = json_decode(file_get_contents('php://input'), true);
-                $user_id = $data['user_id'] ?? false;
-                $date_tirage = $data['date_tirage'] ?? false;
-
-                $tirages = avent_add_tirage($user_id, $date_tirage);
-                if ($tirages) {
-                    avent_email_alerte($user_id, $date_tirage);
-                    return rest_ensure_response($tirages);
-                }
-            },
-        ));
-        register_rest_route('cowo/v1', '/trombi/avent/tirage', array(
             'methods'  => 'GET',
             'callback' => function ($request) {
                 // update_field('avent_tirages_' . date('Y'), null, 'option');
