@@ -279,3 +279,4 @@ add_action('wp_ajax_cowo_polaroid_printed_bulk', function () {
     }
     wp_send_json_success(['uids' => $done] + $labels);
 });
+

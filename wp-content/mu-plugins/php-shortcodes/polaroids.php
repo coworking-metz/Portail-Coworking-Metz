@@ -21,9 +21,12 @@ $tri = isset($tris[$_GET['tri'] ?? '']) ? $_GET['tri'] : 'photo-desc';
 $q = trim((string) ($_GET['q'] ?? ''));
 $etats = ['all' => 'Tous', 'printed' => 'Déjà imprimés', 'never' => 'Jamais imprimés'];
 $etat = isset($etats[$_GET['imprime'] ?? '']) ? $_GET['imprime'] : 'all';
+// Relais d'impression (selphy-relay), essayés dans l'ordre : le serveur du réseau du coworking, puis le poste local.
+$relay_server = defined('COWO_SELPHY_RELAY') ? COWO_SELPHY_RELAY : 'https://192.168.20.229:8631';
+$relays = [rtrim($relay_server, '/'), 'http://127.0.0.1:8631'];
 $ts = fn($date) => $date && $date !== '0000-00-00 00:00:00' ? (int) strtotime($date) : 0;
 ?>
-<div id="cowo-polas" class="cowo-polas" data-ajax="<?= esc_url(admin_url('admin-ajax.php')); ?>" data-nonce="<?= esc_attr(wp_create_nonce('cowo_polaroid_printed')); ?>">
+<div id="cowo-polas" class="cowo-polas" data-ajax="<?= esc_url(admin_url('admin-ajax.php')); ?>" data-nonce="<?= esc_attr(wp_create_nonce('cowo_polaroid_printed')); ?>" data-relay="<?= esc_attr(implode(',', $relays)); ?>">
     <style>
         .cowo-polas { --accent: #eab234; --ink: #2a2c2b; --muted: #6b6f6d; --line: #e6e2d8; margin: 1.5rem 0 3rem; }
         .cowo-polas [hidden] { display: none !important; }
@@ -79,6 +82,14 @@ $ts = fn($date) => $date && $date !== '0000-00-00 00:00:00' ? (int) strtotime($d
         .cowo-pola-print:hover, .cowo-pola-print:focus-visible { background: #fff6dc; }
         .cowo-pola-print[disabled] { opacity: .6; cursor: progress; }
         .cowo-pola-print svg { width: 1em; height: 1em; }
+        .cowo-pola-send { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .4rem .8rem; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; }
+        .cowo-pola-send:hover, .cowo-pola-send:focus-visible { background: #000; }
+        .cowo-pola-send[disabled] { opacity: .7; cursor: progress; }
+        .cowo-pola-send.is-done { background: #3f7d3a; }
+        .cowo-pola-send svg { width: 1em; height: 1em; }
+        .cowo-polas-help h2.cowo-polas-help-h2 { margin-top: 1.8rem; }
+        .cowo-polas-help ol a, .cowo-polas-help-note a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+        .cowo-polas-help-note { color: var(--muted); font-size: .9rem; }
         .cowo-pola-error { margin: .4rem 0 0; font-size: .8rem; color: #b3261e; }
         .cowo-pola-dl { margin-top: 0; padding-top: .35rem; padding-bottom: .35rem; display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .8rem; border-radius: 999px; background: var(--accent); color: #2a2c2b; font-size: .85rem; font-weight: 600; text-decoration: none; }
         .cowo-pola-dl:hover, .cowo-pola-dl:focus-visible { background: #f9b000; color: #000; }
@@ -117,6 +128,15 @@ $ts = fn($date) => $date && $date !== '0000-00-00 00:00:00' ? (int) strtotime($d
             </a>
             <figcaption>Réglages à vérifier dans la fenêtre d’impression (cliquer pour agrandir).</figcaption>
         </figure>
+        <h2 class="cowo-polas-help-h2">Impression directe : le bouton « Imprimer »</h2>
+        <p>Le bouton <strong>Imprimer</strong> de chaque case envoie le PDF directement à la SELPHY, sans passer par un logiciel. Il ne fonctionne que si vous êtes <strong>sur place, sur le wifi du coworking</strong>, avec la SELPHY allumée (touchez son écran pour la réveiller).</p>
+        <ol>
+            <li>Un petit service, la <strong>passerelle d’impression</strong> (<a href="https://github.com/coworking-metz/selphy-relay" target="_blank" rel="noopener">selphy-relay</a>), tourne sur le serveur local du coworking et transmet le PDF à l’imprimante.</li>
+            <li><strong>La première fois sur un ordinateur</strong> : ouvrir la <a href="<?= esc_url($relay_server . '/'); ?>" target="_blank" rel="noopener">page de la file d’attente</a> et accepter l’avertissement de certificat (« Avancé », puis « Continuer »). Le navigateur peut aussi demander l’autorisation d’« accéder aux appareils du réseau local » : accepter.</li>
+            <li>Cliquer sur <strong>Imprimer</strong> dans la case du polaroid : le bouton passe à « Envoyé ✓ » et la date « Imprimé le » est enregistrée.</li>
+            <li>La <a href="<?= esc_url($relay_server . '/'); ?>" target="_blank" rel="noopener">page de la file d’attente</a> montre les travaux envoyés (en attente, en cours, terminés) et si l’imprimante est joignable. La SELPHY imprime une photo à la fois, environ une minute chacune.</li>
+        </ol>
+        <p class="cowo-polas-help-note">Les liens de cette section ne s’ouvrent que depuis le réseau du coworking. Si l’imprimante est éteinte ou en veille, le bouton l’indique : la rallumer puis réessayer.</p>
     </section>
 
     <form class="cowo-polas-bar" role="search" onsubmit="return false">
@@ -186,6 +206,10 @@ $ts = fn($date) => $date && $date !== '0000-00-00 00:00:00' ? (int) strtotime($d
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
                             Télécharger le PDF<span class="screen-reader-text"> de <?= esc_html($nom); ?></span>
                         </a>
+                        <button type="button" class="cowo-pola-send">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
+                            <span class="cowo-pola-send-label">Imprimer</span><span class="screen-reader-text"> sur la Selphy : <?= esc_html($nom); ?></span>
+                        </button>
                         <button type="button" class="cowo-pola-print">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
                             Marquer comme imprimé<span class="screen-reader-text"> : <?= esc_html($nom); ?></span>
@@ -269,9 +293,49 @@ $ts = fn($date) => $date && $date !== '0000-00-00 00:00:00' ? (int) strtotime($d
                     btn.disabled = false;
                 }
             };
+            // « Imprimer » : la page récupère le PDF (même origine) et l'envoie directement au relais d'impression du réseau
+            // local (selphy-relay, qui parle à la Canon SELPHY via CUPS). Un navigateur ne sait pas parler IPP à l'imprimante.
+            const RELAYS = root.dataset.relay.split(',');
+            const sendToPrinter = async (li) => {
+                const btn = li.querySelector('.cowo-pola-send');
+                const label = btn.querySelector('.cowo-pola-send-label');
+                const error = li.querySelector('.cowo-pola-error');
+                error.hidden = true;
+                btn.disabled = true;
+                btn.classList.remove('is-done');
+                try {
+                    label.textContent = 'PDF…';
+                    const pdfRes = await fetch(li.querySelector('.cowo-pola-dl').href, { credentials: 'same-origin' });
+                    if (!pdfRes.ok) throw new Error('Le PDF de ce polaroïd n’est pas disponible pour le moment.');
+                    const pdf = await pdfRes.blob();
+                    label.textContent = 'Envoi…';
+                    let res = null;
+                    for (const relay of RELAYS) { // le premier relais qui répond (serveur du réseau, sinon ce poste)
+                        try {
+                            await fetch(relay + '/status', { signal: AbortSignal.timeout(3000) }); // hors du réseau du coworking : abandon en 3 s
+                            res = await fetch(relay + '/print?name=' + encodeURIComponent(li.dataset.nom), { method: 'POST', headers: { 'Content-Type': 'application/pdf' }, body: pdf });
+                            break;
+                        } catch (e) { /* relais suivant */ }
+                    }
+                    if (!res) throw new Error('Relais d’impression injoignable. Il faut être sur le wifi du coworking ; la première fois, ouvrez la page de la file d’attente (aide « Comment imprimer des polas ») et acceptez le certificat.');
+                    const json = await res.json().catch(() => null);
+                    if (!res.ok || !json || !json.ok) throw new Error((json && json.error) || 'Échec de l’envoi à l’imprimante.');
+                    label.textContent = 'Envoyé ✓';
+                    btn.classList.add('is-done');
+                    await save(li, false); // l'envoi est accepté par l'imprimante : on note la date d'impression
+                } catch (e) {
+                    error.textContent = e.message;
+                    error.hidden = false;
+                    label.textContent = 'Imprimer';
+                } finally {
+                    btn.disabled = false;
+                    setTimeout(() => { if (btn.classList.contains('is-done')) { btn.classList.remove('is-done'); label.textContent = 'Imprimer'; } }, 6000);
+                }
+            };
             grid.addEventListener('click', (ev) => {
                 const li = ev.target.closest('.cowo-pola');
                 if (!li) return;
+                if (ev.target.closest('.cowo-pola-send')) { if (!ev.target.closest('.cowo-pola-send').disabled) sendToPrinter(li); return; }
                 if (ev.target.closest('.cowo-pola-print')) save(li, false);
                 else if (ev.target.closest('.cowo-pola-unmark')) save(li, true);
             });
