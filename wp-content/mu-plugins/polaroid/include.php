@@ -128,7 +128,7 @@ function polaroid_existe($uid = null)
     // return $ret;
 }
 function polaroid_clear_cache($uid) {
-		$photos = json_decode(file_get_contents('https://photos.coworking-metz.fr/'.$uid.'.json'), true);
+		$photos = json_decode(@file_get_contents('https://photos.coworking-metz.fr/'.$uid.'.json', false, stream_context_create(['http'=>['timeout'=>8]])), true);
 	if(!$photos) return;
 	$urls=[];
 
@@ -141,11 +141,12 @@ function polaroid_clear_cache($uid) {
 	}
 	$urls = array_filter($urls);
 
-    $data = file_get_contents('https://www.coworking-metz.fr/api-json-wp/cowo/v1/trombi');
+    $data = @file_get_contents('https://www.coworking-metz.fr/api-json-wp/cowo/v1/trombi', false, stream_context_create(['http'=>['timeout'=>8]]));
     $reglages = json_decode($data, true);
 	$hash = '?'.md5(json_encode($reglages));
 	$urls = array_merge($urls,array_map(function($url) use($hash) { return $url.$hash; },$urls));
 
+    $urls[] = 'https://www.coworking-metz.fr/api-json-wp/cowo/v1/polaroid/'.$uid;
     CoworkingMetz\CloudFlare::purgeUrls($urls);
 
 }

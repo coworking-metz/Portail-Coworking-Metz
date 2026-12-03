@@ -14,7 +14,7 @@ add_action('profile_update', function ($uid, $old_user_data) {
     if (polaroid_existe($uid)) {
         update_user_meta($uid, 'url_image_trombinoscope', '');
     }
-	polaroid_clear_cache($uuid);
+	polaroid_clear_cache($uid);
     $polaroid = polaroid_get($uid);
 }, 99, 2);
 

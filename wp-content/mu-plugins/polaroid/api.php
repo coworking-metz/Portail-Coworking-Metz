@@ -63,6 +63,7 @@ add_action(
 
 
                 // $response['polaroid_default'] = coworking_app_settings()['polaroid_default']??'';
+                \CoworkingMetz\CloudFlare::cacheHeaders(60 * 5);
                 return rest_ensure_response($response);
             },
         ));
