@@ -8,39 +8,45 @@ function get_image_fond_pola()
 }
 
 
+/**
+ * Chemin de la version détourée (fond transparent) de la photo d'un coworker.
+ *
+ * Une seule version par photo : elle est retrouvée si elle existe déjà (jamais regénérée pour la même photo),
+ * créée une seule fois sinon (voir alpha_get_or_create), et remplace l'ancienne quand le coworker change de photo.
+ * Sans photo, aucun appel au service : l'API renvoie alors l'image détourée par défaut.
+ */
 function get_alpha_polaroid($uid, $file)
 {
-
-    if(WP_ENVIRONMENT_TYPE == 'local') return;
-    // if($uid!=225) return;
-    if(basename($file) == 'default.jpg' || basename($file) == 'poussin.jpg') {
-        return str_replace('.jpg','-alpha.png',$file);
+    if (WP_ENVIRONMENT_TYPE == 'local') return;
+    if (!$file) return;
+    if (basename($file) == 'default.jpg' || basename($file) == 'poussin.jpg') {
+        return str_replace('.jpg', '-alpha.png', $file);
     }
     $url = pathTourl($file);
-    // update_field('votre_photo_alpha', '', 'user_861');
+    if (!$url) return;
 
-    $alpha_id = get_field('votre_photo_alpha', 'user_' . $uid);
+    $alpha_id = (int) get_field('votre_photo_alpha', 'user_' . $uid);
+    $current = $alpha_id && get_post($alpha_id) && alpha_is_usable($alpha_id);
 
-    if (!$alpha_id) {
-       $alpha_url = 'https://tools.sopress.net/remove-background/?raw&force=true&crop=false&clientId=coworking-polaroid-alpha&image=' . urlencode($url);
-	   $alpha_id = insert_attachment_from_file($alpha_url, [], ['original' => $url], 1000);
-    } else {
-        if (!get_post($alpha_id)) {
-            update_field('votre_photo_alpha', '', 'user_' . $uid);
-            return get_alpha_polaroid($uid, $file);
-        }
+    // 1. La version détourée de CETTE photo est déjà en place : rien à faire.
+    if ($current && in_array($url, array_map('strval', get_post_meta($alpha_id, 'original', false)), true)) {
+        return urlToPath(wp_get_attachment_url($alpha_id));
     }
-    if ($alpha_id) {
-        $original = get_post_meta($alpha_id, 'original', true);
-        if ($original != $url) {
-            wp_delete_attachment($alpha_id);
-            update_field('votre_photo_alpha', '', 'user_' . $uid);
-            return get_alpha_polaroid($uid, $file);
-        }
-        update_field('votre_photo_alpha', $alpha_id, 'user_' . $uid);
-        $alpha = wp_get_attachment_url($alpha_id);
-        return urlToPath($alpha);
+
+    // 2. Sinon on la retrouve ou on la crée, une seule fois.
+    $new_id = alpha_get_or_create($url, alpha_user_label($uid), 'coworking-polaroid-alpha', ['alpha_user' => (int) $uid]);
+    if (!$new_id) {
+        // Service indisponible ou fabrication en cours : on garde l'ancienne version si elle existe.
+        return $current ? urlToPath(wp_get_attachment_url($alpha_id)) : null;
     }
+
+    update_field('votre_photo_alpha', $new_id, 'user_' . $uid);
+
+    // 3. Le coworker a changé de photo : l'ancienne version détourée (si elle ne sert qu'à lui) est supprimée.
+    if ($alpha_id && $alpha_id !== $new_id && get_post($alpha_id) && alpha_users_using($alpha_id) === [] && count(get_post_meta($alpha_id, 'original', false)) <= 1) {
+        wp_delete_attachment($alpha_id, true);
+    }
+    return urlToPath(wp_get_attachment_url($new_id));
 }
 
 function polaroid_output($file)

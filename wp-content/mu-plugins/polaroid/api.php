@@ -37,7 +37,7 @@ add_action(
                 foreach($response['options'] as $k => $v) {
                     $prefix = explode('_',$k)[0];
                     if($prefix == 'photo') {
-                        $response['options'][$k.'_alpha']=generer_image_alpha($v);
+                        $response['options'][$k.'_alpha']=generer_image_alpha($v, $k);
                     }
                 }
 
