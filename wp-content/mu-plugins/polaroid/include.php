@@ -128,27 +128,11 @@ function polaroid_existe($uid = null)
     // return $ret;
 }
 function polaroid_clear_cache($uid) {
-		$photos = json_decode(@file_get_contents('https://photos.coworking-metz.fr/'.$uid.'.json', false, stream_context_create(['http'=>['timeout'=>8]])), true);
-	if(!$photos) return;
-	$urls=[];
-
-	foreach($photos as $type => $data) {
-		if(is_array($data)) {
-			$urls = array_merge($urls,array_values($data));
-		} else {
-			$urls[] = $data;
-		}
-	}
-	$urls = array_filter($urls);
-
-    $data = @file_get_contents('https://www.coworking-metz.fr/api-json-wp/cowo/v1/trombi', false, stream_context_create(['http'=>['timeout'=>8]]));
-    $reglages = json_decode($data, true);
-	$hash = '?'.md5(json_encode($reglages));
-	$urls = array_merge($urls,array_map(function($url) use($hash) { return $url.$hash; },$urls));
-
-    $urls[] = 'https://www.coworking-metz.fr/api-json-wp/cowo/v1/polaroid/'.$uid;
-    CoworkingMetz\CloudFlare::purgeUrls($urls);
-
+    // Le plugin coworking-cloudflare-cache invalide les tags cowo-user-<uid> (photos.*, API polaroid) ;
+    // ici on s'assure simplement que c'est fait, avec le même tag, même si ses hooks n'ont pas tourné.
+    if (class_exists('\\CoworkingMetz\\CloudflareCache\\Cache')) {
+        \CoworkingMetz\CloudflareCache\Cache::invalidateUser($uid);
+    }
 }
 function polaroid_get($uid = null, $defaults = true)
 {
